@@ -107,6 +107,24 @@ After 5+ sessions, Session Clock surfaces your highest-focus hour of the day. Sh
 ### Flow State Detection
 25 uninterrupted minutes with no distractions triggers Flow State — a subtle badge appears, UI simplifies, and a gentle notification confirms you're in the zone.
 
+### Flow Intensity — Visual Feedback System
+Session Clock gamifies the **quality** of focus, not just the duration.
+
+A continuous **Flow Intensity score (0–1)** builds throughout your session:
+- **0–30%** — Normal. Environment unchanged.
+- **30–60%** — Corners deepen. A thin accent bar grows along the bottom of the screen. The theme panel dims.
+- **60–90% (Deep Flow)** — The topbar fades. Session card deepens. The flow bar pulses. Badge reads "⚡ Deep Flow".
+- **90–100% (Peak Flow)** — Dock fades. Info strip disappears. Timer glows. Badge reads "⚡ Peak Flow". Maximum immersion.
+
+**Themes evolve in real time:**
+- **Cyberpunk** — more neon windows flicker on (28→68 lights), HUD grid brightens, RGB aberration increases, pink skyline bloom appears at 60%+
+- **Matrix** — rain speeds up (up to 2.5× faster) and brightens (code turns whiter)
+- **All themes** — a universal subtle accent bloom grows at the centre; deep vignette closes in around the clock
+
+**Tab switching decays intensity** — leaving for 30+ seconds triggers a decay proportional to time away. Coming back resumes building from the decayed point.
+
+**To exit flow** — pause the session, switch tabs for 5+ minutes, or reset the timer. The environment smoothly fades back to its resting state.
+
 ### Smart Break Calculator
 After every session, calculates a personalised break length based on:
 - Session duration
@@ -206,4 +224,5 @@ Generates a QR code encoding your current session state — scan on another devi
 - **MediaSession API** — lock-screen controls and headphone button support
 - **Cross-tab Sync** — BroadcastChannel keeps multiple open tabs in sync
 - **Battery Saver** — auto-reduces render quality on low battery
+
 
