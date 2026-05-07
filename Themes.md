@@ -1,6 +1,6 @@
 # Themes
 
-Session Clock has 45+ animated canvas themes across 6 categories. Every theme is a complete visual world — custom font, colour palette, canvas animation, transition effect, and curated quotes.
+Session Clock has 63+ animated canvas themes across 6 categories. Every theme is a complete visual world — custom font, colour palette, canvas animation, transition effect, and curated quotes.
 
 Switch themes: click any swatch in the bottom panel, press `T` to cycle, or search by name in `Ctrl+K`.
 
@@ -76,6 +76,22 @@ Themes drawn from the real world — time of day, weather, and physical environm
 
 ---
 
+## Animated Shows 🎨
+
+| Theme | Show | Network | Animation |
+|---|---|---|---|
+| **Futurama** | Futurama | Fox/Hulu | Warp stars, New New York skyline, planet glow |
+| **Family Guy** | Family Guy | Fox | Quahog window lights, Drunken Clam neon, amber night |
+| **Rick and Morty** | Rick and Morty | Adult Swim | Rotating portal rings, green particles, space portal transition |
+| **The Simpsons** | The Simpsons | Fox | Springfield sky, drifting clouds, power plant glow, couch zoom |
+| **South Park** | South Park | Comedy Central | Colorado blizzard, mountain ridge silhouette, snowflakes |
+| **The Boondocks** | The Boondocks | Adult Swim | Suburban tree line, golden hour sunset glow |
+| **Archer** | Archer | FX | ISIS office glass lines, desk lamp spotlight, Lana flash |
+| **Bob's Burgers** | Bob's Burgers | Fox | Ocean Avenue waves, teal neon, street lamp warmth |
+
+
+---
+
 ## F1 Teams 🏎
 
 | Theme | Team | Palette |
@@ -122,3 +138,5 @@ The CSS variable `--clr-accent-rgb` is set alongside each theme, enabling `rgba(
 Press `G` or open **Settings → Custom Theme Builder** to create your own theme.
 
 The builder includes a full HSL picker (2D gradient canvas + hue strip), hex/RGB/HSL text inputs, 15 quick-pick swatches, and fields for all six colour slots: Main Accent, Accent 2, Text, Button Text, Background, and Panel. Save up to 10 custom themes to localStorage.
+
+
