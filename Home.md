@@ -1,52 +1,25 @@
-Welcome to the Session-clock wiki!
+# Session Clock Wiki
 
-# Session Clock — Wiki
+> **Note for ADJ:** GitHub wikis live in a separate repo (`Accurate-Time-.wiki.git`) that isn't part of this codebase, so these pages can't be pushed automatically — copy/paste each file in this `wiki/` folder into the corresponding page at `https://github.com/ADJ189/Accurate-Time-/wiki`, then delete this folder from the main repo if you'd rather not ship it. `Home.md` → the wiki's Home page, `Themes.md` → a new "Themes" page, `Sound-Mixer.md` → a new "Sound-Mixer" page, `Now-Playing.md` → a new "Now-Playing" page.
 
-**[Open App →](https://ADJ189.github.io/Accurate-Time-)** · **[GitHub →](https://github.com/ADJ189/Accurate-Time-)**
+Session Clock is a cinematic focus timer: a Pomodoro/session timer wrapped in 96 animated, sound-designed themes, each pulled from a distinct show, film, or mood.
 
-Session Clock is a precision focus timer built on one idea: the environment you work in shapes the quality of your work. 45+ animated canvas themes, binaural audio, session intelligence, voice control, and Zen Mode — running entirely locally with zero backend.
+## Pages
+- **[Themes](Themes)** — full list of all 96 themes by category
+- **[Sound Mixer](Sound-Mixer)** — ambient tracks, crossfade scenes, night mode
+- **[Now Playing](Now-Playing)** — Spotify/soundtrack theme-matching
+- **Keyboard Shortcuts** — *(existing page, unchanged this release)*
+- **Easter Eggs** — *(existing page, unchanged this release)*
 
----
+## What Session Clock does
+- A precision countdown/Pomodoro timer with fully custom work/break/long-break lengths
+- 96 animated canvas themes, each with its own bespoke intro transition and (for TV/film/anime themes) rotating quotes
+- A synthesized ambient sound mixer — 13 tracks, no audio files, all generated live via the Web Audio API
+- Session intelligence: streaks, flow-state detection, configurable break reminders
+- Zen Mode, Calm Mode, Focus Mode, Kiosk Mode, and an always-on-top mini clock (Document Picture-in-Picture)
+- Runs entirely client-side — no backend, no account, no tracking. Everything is stored in `localStorage` on your device.
 
-## Wiki Pages
+## Version
+Current: **8.1.0** — see [CHANGELOG.md](https://github.com/ADJ189/Accurate-Time-/blob/main/CHANGELOG.md) in the main repo for the full history.
 
-| Page | Contents |
-|---|---|
-| **[Features](Features)** | All features — Zen Mode, Pomodoro, audio, intelligence, widgets |
-| **[Themes](Themes)** | Complete theme catalogue across all 6 categories |
-| **[Easter Eggs](Easter-Eggs)** | Every secret, trigger, and unlockable |
-| **[Keyboard Shortcuts](Keyboard-Shortcuts)** | All keyboard shortcuts + command palette reference |
-| **[Integrations](Integrations)** | Spotify, Google Calendar, Notion, Todoist, Linear, GitHub setup |
-| **[Architecture](Architecture)** | Module map, tech stack, performance, contribution guide |
-| **[Ideas & Roadmap](Ideas-and-Roadmap)** | Upcoming features, feasibility notes, community ideas |
-
----
-
-## At a Glance
-
-| | |
-|---|---|
-| **Themes** | 45+ animated — TV, film, anime, F1, natural |
-| **Audio** | Ambient · Binaural beats · True spatial ILD/ITD |
-| **Modes** | Pomodoro · Zen · Kiosk · Presentation · PiP · Voice |
-| **Intelligence** | Streaks · Velocity score · Flow state · Smart breaks |
-| **Languages** | EN ES FR DE JA KO PT HI |
-| **Privacy** | Zero backend · localStorage only · No tracking · No accounts |
-| **Platform** | PWA — installable, offline-capable |
-
----
-
-## Quick Start
-
-```bash
-git clone https://github.com/ADJ189/Accurate-Time-
-cd Accurate-Time-
-npm install && npm run dev
-```
-
-Push to `main` → **Settings → Pages → GitHub Actions** to deploy automatically.
-
----
-
-*Made with ❤️ by ADJ189 — "Focus is the art of knowing what to ignore."*
 
