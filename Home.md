@@ -1,6 +1,5 @@
 # Session Clock Wiki
 
-> **Note for ADJ:** GitHub wikis live in a separate repo (`Accurate-Time-.wiki.git`) that isn't part of this codebase, so these pages can't be pushed automatically — copy/paste each file in this `wiki/` folder into the corresponding page at `https://github.com/ADJ189/Accurate-Time-/wiki`, then delete this folder from the main repo if you'd rather not ship it. `Home.md` → the wiki's Home page, `Themes.md` → a new "Themes" page, `Sound-Mixer.md` → a new "Sound-Mixer" page, `Now-Playing.md` → a new "Now-Playing" page.
 
 Session Clock is a cinematic focus timer: a Pomodoro/session timer wrapped in 96 animated, sound-designed themes, each pulled from a distinct show, film, or mood.
 
