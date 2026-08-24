@@ -2,11 +2,14 @@
 
 The mixer opens from **Settings → Sound → Ambient Sound Mixer**, or directly via its dedicated button. Every sound is synthesized live in the browser with the Web Audio API — there are no audio files to download, so tracks start instantly and loop seamlessly forever.
 
-## Tracks (13)
+## Tracks (17)
 
 | Track | Description |
 |---|---|
 | 🌧 Rain | Gentle rainfall on a window |
+| 🏚 Rain on Roof | Heavier patter on a hard surface overhead |
+| 📺 White Noise | Full-spectrum flat hiss |
+| 🎛 Pink Noise | Softer, more natural-sounding hiss |
 | 📻 Brown Noise | Deep, soothing rumble |
 | 🌲 Forest | Wind, leaves, distant birds |
 | ☕ Café | Warm murmur of a coffee shop |
@@ -16,6 +19,7 @@ The mixer opens from **Settings → Sound → Ambient Sound Mixer**, or directly
 | ❄️ Snowfall | Soft hush and distant footsteps |
 | ⌨️ Keyboard | Mechanical typing, in bursts |
 | 📚 Library | Quiet room tone, rare page turns |
+| ✈️ Airplane Cabin | Steady jet-engine drone, great for masking |
 | 🚀 Spaceship | Deep engine drone, sci-fi hum |
 | 🏕 Campfire | Bright outdoor fire under the stars |
 | 🌊 Waves & Rocks | Surf crashing against the shore |
