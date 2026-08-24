@@ -1,6 +1,6 @@
 # Architecture
 
-Session Clock is 26 TypeScript modules, zero runtime dependencies, ~330 KB uncompressed JS (~100 KB gzip).
+Session Clock is 28 TypeScript modules, zero runtime dependencies, ~460 KB uncompressed JS across all chunks (~134 KB gzip) — most of that in one ~437 KB (~126 KB gzip) main chunk, with `qr`, `share`, and `litclock` lazily `import()`-ed as separate small chunks.
 
 ---
 
@@ -8,29 +8,34 @@ Session Clock is 26 TypeScript modules, zero runtime dependencies, ~330 KB uncom
 
 ```
 src/
-├── main.ts          App orchestration, render loop, all UI wiring (~3500 lines)
-├── renderer.ts      Canvas engine: 45+ theme draw functions, transitions, OffscreenCanvas
+├── main.ts          App orchestration, render loop, all UI wiring (~4,200 lines)
+├── renderer.ts      Canvas engine: 60+ theme draw functions, transitions, OffscreenCanvas
 ├── themes.ts        Typed theme definitions — palette, font, animation, quotes
 ├── features.ts      Zen Mode, templates, onboarding, rating, smart break, voice, lunar phase
 ├── easter.ts        20+ easter eggs — Konami, keywords, effects, milestone unlocks
-├── integrations.ts  Spotify PKCE, Google Calendar, Notion, Todoist, Linear, GitHub
-├── i18n.ts          8-language string system (EN/ES/FR/DE/JA/KO/PT/HI)
-├── cmdpalette.ts    Command palette — 90+ items, fuzzy match, highlighted results
-├── intelligence.ts  Streak, velocity score, peak hours, flow state, abandoned sessions
-├── apis.ts          Notifications, MediaSession, Wake Lock, PiP, Share API, Battery
-├── privacy.ts       Data management, incognito mode, auto-clear, JSON export
-├── perf.ts          Adaptive quality tiers (LOW/MED/HIGH), FPS tracker, visibility API
-├── sound.ts         Web Audio: 6 ambient tracks + binaural + ILD/ITD spatial audio
-├── share.ts         1200×630 PNG focus card generator (Canvas 2D)
-├── shop.ts          Token economy — earned per session minute, opt-in via Settings
-├── focuslog.ts      Session log storage, GitHub-style heatmap, CSV export
-├── pomodoro.ts      Pomodoro phases, SVG ring, configurable durations
-├── weather.ts       Open-Meteo API, NOAA solar angle, circadian warmth overlay
-├── timesync.ts      Cloudflare NTP probes + WorldTimeAPI fallback, ±ms precision
-├── qr.ts            Pure TS GF(256) Reed-Solomon QR encoder (Version 2-M)
-├── litclock.ts      288 time-matched literary quotes
-├── utils.ts         Shared helpers: formatters, rnd(), easeIO, MAT_CHARS
-└── types.ts         TypeScript interfaces: Theme, QualityTier, ClockMode, etc.
+├── integrations.ts  Spotify PKCE (direct) + GitHub/Notion/Todoist/Linear OAuth (proxied) or manual token, Google Calendar/YouTube via Google Identity Services
+├── musicdock.ts      In-page Spotify Web Playback SDK dock + YouTube IFrame "now playing" pane, floating/PiP-poppable
+├── sidetasks.ts      Compact GitHub/Notion/Todoist/Calendar side cards, reusing integrations.ts's data layer
+├── nowplaying.ts     Now Playing → theme matching (Spotify auto or manual text entry)
+├── i18n.ts           8-language string system (EN/ES/FR/DE/JA/KO/PT/HI)
+├── cmdpalette.ts     Command palette — 90+ items, fuzzy match, highlighted results
+├── intelligence.ts   Streak, velocity score, peak hours, flow state, abandoned sessions
+├── apis.ts           Notifications, MediaSession, Wake Lock, PiP, Share API, Battery
+├── privacy.ts        Data management, incognito mode, auto-clear, JSON export
+├── perf.ts           Adaptive quality tiers (LOW/MED/HIGH), FPS tracker, visibility API
+├── platform.ts        Device capability detection, gyroscope/orientation subscription, haptics
+├── palette.ts         Full RGB/HSL colour picker (gradient canvas, hue strip, hex/rgb/hsl inputs)
+├── sound.ts          Web Audio: 17 ambient tracks + binaural + ILD/ITD spatial audio
+├── share.ts          1200×630 PNG focus card generator (Canvas 2D), lazy-loaded
+├── focuslog.ts        Session recorder only (`sc_focus_log` in localStorage) — the list/heatmap/CSV-export viewer UI was removed by request; streaks, ratings, and session counts still read this data directly
+├── pomodoro.ts        Pomodoro phases, SVG ring, configurable durations
+├── weather.ts          Open-Meteo API, NOAA solar angle, circadian warmth overlay
+├── weatherpage.ts      Dedicated weather page UI (location picker, GitHub support-card hover pill)
+├── timesync.ts         Cloudflare NTP probes + WorldTimeAPI fallback, ±ms precision
+├── qr.ts               Pure TS GF(256) Reed-Solomon QR encoder (Version 2-M), lazy-loaded
+├── litclock.ts          288 time-matched literary quotes, lazy-loaded
+├── utils.ts             Shared helpers: formatters, rnd(), easeIO, MAT_CHARS
+└── types.ts             TypeScript interfaces: Theme, QualityTier, ClockMode, etc.
 ```
 
 ---
@@ -39,19 +44,24 @@ src/
 
 | Layer | Technology | Notes |
 |---|---|---|
-| Language | TypeScript 5 strict | Zero `any`, CodeQL clean |
-| Build | Vite 5 + Terser | Toplevel mangle, console drop in production |
+| Language | TypeScript 7 (Go-native compiler) strict | Zero `any`, CodeQL clean |
+| Build | Vite 6 + esbuild | esbuild minify (`drop: ['console','debugger']`) — Terser was replaced for much faster CI builds, no functional difference |
+| Lint | oxlint | Not ESLint/typescript-eslint — those hard-fail against TS 7 (a known, unresolved upstream gap); oxlint has no dependency on the `typescript` package so it's unaffected |
 | Canvas | HTML5 Canvas 2D | OffscreenCanvas bg cache, Float32Array pools |
 | Audio | Web Audio API | Zero audio files — all synthesised |
 | Time | Cloudflare NTP + WorldTimeAPI | Multi-probe with fallback |
 | Weather | Open-Meteo | Free, no API key required |
 | Solar | NOAA Spencer formula | Local computation, no network call |
 | QR | Custom GF(256) Reed-Solomon | Pure TypeScript, no library |
-| Integrations | Spotify PKCE, GCal v3, Notion v1, Todoist v2, Linear GraphQL, GitHub v3 | All local auth |
+| Integrations | Spotify PKCE (public client, direct), GitHub/Notion/Todoist/Linear OAuth (proxied — see below) or manual token, Google Calendar + YouTube via Google Identity Services | All auth stays client-side; tokens never touch a third party beyond the service itself |
 | Cross-tab | BroadcastChannel API | Zero server |
 | PWA | Web App Manifest + Service Worker | Offline-capable |
 | Storage | `localStorage` only | No backend, no cookies, no analytics |
-| Deploy | GitHub Actions → GitHub Pages | Zero-config push-to-deploy |
+| Deploy | **Cloudflare Pages**, git-integrated auto-deploy on push to `main` (`wrangler.jsonc`, project `session-clock`) | Live at [accurate-time.pages.dev](https://accurate-time.pages.dev/) — the domain predates the repo's rename to Session-clock. **No GitHub Pages deploy exists anymore** — an earlier `deploy.yml` workflow that mirrored to GitHub Pages was removed; `.github/workflows/` now only has `ci.yml` (typecheck + lint + build on push/PR) and `lighthouse.yml` (Lighthouse CI audit) |
+
+### OAuth proxy
+
+GitHub, Notion, Todoist, and Linear all need a client secret to complete OAuth, which can't live in a static-site bundle. `functions/api/oauth/token.ts` is a Cloudflare Pages Function that proxies the token exchange for all four (Spotify skips this — it's a PKCE public-client flow the browser completes directly). `functions/api/notion/[[path]].ts` is a second Function that relays Notion API calls to work around Notion's lack of CORS support. **Both only run on the Cloudflare Pages deployment** — they're Pages Functions, not part of the static build, so they won't work if you're self-hosting the static `dist/` output elsewhere without your own equivalent proxy.
 
 ---
 
@@ -120,8 +130,8 @@ Every theme sets these variables on `:root`:
 1. Fork the repository
 2. `npm install && npm run dev`
 3. Make changes in `src/`
-4. `npm run typecheck` must pass with zero errors (strict mode, no `any`)
-5. Open a pull request
+4. `npm run typecheck` and `npm run lint` (oxlint) must both pass with zero errors (strict mode, no `any`)
+5. Open a pull request — CI (`ci.yml`) runs typecheck, lint, and build on every push/PR to `main`; `lighthouse.yml` audits the built output (accessibility gated at 0.9, performance/best-practices/SEO as warnings)
 
 For new themes: add a definition to `src/themes.ts` and a draw function to `src/renderer.ts`. Follow the existing pattern — the `DRAW` dispatch object at the top of `renderer.ts` maps `bgType` strings to draw functions.
 
