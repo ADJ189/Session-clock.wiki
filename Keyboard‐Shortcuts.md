@@ -24,7 +24,6 @@ All shortcuts work globally — no need to focus a specific element first. Short
 | `K` | Collapse / expand theme panel |
 | `G` | Open custom theme builder |
 | `M` | Open sound mixer |
-| `L` | Open focus log |
 | `?` | Show all keyboard shortcuts |
 | `Esc` | Exit Zen Mode → close modal → close panel |
 
@@ -93,3 +92,4 @@ Click the microphone button in the topbar (Chrome/Edge only). Say:
 ## Tip
 
 Hold the session timer label for 3 seconds to enter Hyperfocus Mode — the ultimate distraction-free state. `Esc` to return.
+
