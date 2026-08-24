@@ -15,9 +15,9 @@ Find them all via the command palette: `Ctrl+K` then type `/` to filter to easte
 | `heisenberg` | Switches to Breaking Bad theme + "You're goddamn right" |
 | `hal` | HAL 9000 dialogue overlay: "I'm sorry Dave, I'm afraid I can't do that" |
 | `daisy` | HAL sings *Daisy Bell* line by line over ~12 seconds |
-| `tenet` | Clock digits reverse + entire UI hue-inverts for 5 seconds |
+| `tenet` or `dont try` | Clock digits reverse + entire UI hue-inverts for 5 seconds |
 | `dracarys` or `targaryen` | House of the Dragon theme + dragonfire flash |
-| `luffy` or `onepiece` | One Piece theme + gold screen flash |
+| `luffy`, `onepiece`, or `gomu gomu` | One Piece theme + gold screen flash |
 | `lightyagami` | L analyses your actual session stats live in a monologue overlay |
 | `potato chip` | "I'll take a potato chip… and eat it!" (Death Note theme) |
 | `thebear` | The Bear theme unlocked |
@@ -68,3 +68,4 @@ Open `Ctrl+K` and type `/` to see all registered easter eggs as searchable items
 - The command palette `/` filter shows every registered egg; some rare ones aren't listed
 - The `lightyagami` overlay uses your *actual* session data — sessions completed today, current streak, velocity score — not placeholder text
 - `hal` and `daisy` are separate effects; `daisy` triggers the full song animation
+
