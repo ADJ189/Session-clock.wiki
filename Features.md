@@ -186,12 +186,11 @@ Say commands out loud — no wake word needed, just click the mic button in the 
 
 ---
 
-## Session Log `L`
+## Session History
 
-- List view: every session with date, duration, task, rating
-- Heatmap view: GitHub-style contribution grid
-- Export as CSV
-- Clear log with confirmation
+Every completed session (5+ seconds) is recorded to `localStorage` — date, task, and duration — and feeds Streaks, Velocity Score, Peak Hours, and the completion-rating flow described above. Incognito Sessions are never recorded.
+
+The standalone log viewer (list/heatmap views, CSV export) that used to live behind the `L` key was removed by request; the underlying data is still recorded and still powers everything above, there's just no dedicated viewer screen for browsing it directly right now.
 
 ---
 
