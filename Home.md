@@ -7,7 +7,7 @@ Session Clock is a cinematic focus timer: a Pomodoro/session timer wrapped in 96
 - **[Themes](Themes)** — full list of all 96 themes by category
 - **[Sound Mixer](Sound-Mixer)** — ambient tracks, crossfade scenes, night mode
 - **[Now Playing](Now-Playing)** — Spotify/soundtrack theme-matching
-- **[Keyboard](Shortcuts)** — (existing page, unchanged this release)*
+- **[Keyboard Shortcuts](Keyboard-Shortcuts)** — (existing page, unchanged this release)*
 - **[Easter](Eggs)** — (existing page, unchanged this release)*
 
 ## What Session Clock does
