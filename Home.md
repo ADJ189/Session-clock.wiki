@@ -19,6 +19,6 @@ Session Clock is a cinematic focus timer: a Pomodoro/session timer wrapped in 96
 - Runs entirely client-side — no backend, no account, no tracking. Everything is stored in `localStorage` on your device.
 
 ## Version
-Current: **1.5.0** — see [CHANGELOG.md](https://github.com/ADJ189/Session-clock/blob/main/CHANGELOG.md) in the main repo for the full history.
+Current: **1.98.0** — see [CHANGELOG.md](https://github.com/ADJ189/Session-clock/blob/main/CHANGELOG.md) in the main repo for the full history.
 
 
